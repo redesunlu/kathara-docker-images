@@ -16,26 +16,10 @@ RUN apt install -y \
 	telnetd \
 	tshark \
 	w3m \
-	xinetd \
-	&& rm -rf /var/lib/apt/lists/*
- #RUN     echo root:malware | chpasswd && \
- #	echo "# default: on \n \
- #	    # description: The telnet server serves telnet sessions; it uses unencrypted username/password pairs for authentication. \n \
- #	    service telnet \n \
- #	    { \n \
- #	    disable = no \n \
- #	    flags           = REUSE \n \
- #	    socket_type     = stream \n \
- #	    wait            = no \n \
- #	    user            = root \n \
- #	    server          = /usr/sbin/in.telnetd \n \
- #	    log_on_failure  += USERID \n \
- #	    }" | tee -a /etc/xinetd.d/telnet && \
- #	rm -f /etc/securetty
-
-RUN apt clean && \
-    rm -rf /tmp/* /var/lib/apt/lists/* /var/tmp/*
+	xinetd && \
+	apt-get install -y --no-install-recommends python3-scapy && \
+	rm -rf /var/lib/apt/lists/* && \
+	apt clean && \
+	rm -rf /tmp/* /var/lib/apt/lists/* /var/tmp/*
 
 ENTRYPOINT ["bash"]
-#CMD ["-c","xinetd -dontfork -stayalive"]
-
